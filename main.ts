@@ -1,10 +1,12 @@
-// news-image-20261205 entrypoint (v2).
+// news-image-20261205 entrypoint (v3).
 // Copies the pre-rendered entry.png (drawn locally by render.py:
-// 31 dated stories, 38.2%/35.4% scene bands, Reko Diq siege
-// ends) into the output directory. Node standard library only;
-// the grader runs this twice and both runs must write the same
-// bytes. The v2 image targets at most 200000 bytes (hard cap
-// 230000 in the test suite); the gate limit stays 1 MiB.
+// 31 dated stories, 38.4%/31.9% scene bands, one badge pill per
+// card with status on the source line, Hadjar's first F1 pole
+// on panel 6, Reko Diq siege ends) into the output directory.
+// Node standard library only; the grader runs this twice and
+// both runs must write the same bytes. The v3 image targets at
+// most 200000 bytes (hard cap 230000 in the test suite); the
+// gate limit stays 1 MiB.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,4 +54,4 @@ if (width > MAX_DIM || height > MAX_DIM) {
   console.error(`gate check failed: ${width}x${height} exceeds ${MAX_DIM}x${MAX_DIM}`);
   process.exit(1);
 }
-console.log("gate check passed (v2): PNG within 1 MiB and 1024x1024, target 200000 bytes");
+console.log("gate check passed (v3): PNG within 1 MiB and 1024x1024, target 200000 bytes");
